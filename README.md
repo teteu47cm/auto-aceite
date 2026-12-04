@@ -5,6 +5,12 @@ App **Android** que auxilia motoristas a **filtrar ofertas de corrida** com regr
 ![Android](https://img.shields.io/badge/Android-Kotlin-3DDC84?style=flat-square&logo=android)
 ![API](https://img.shields.io/badge/API-34+-34A853?style=flat-square)
 
+## Pré-visualização
+
+<p align="center">
+  <img src="docs/images/painel.png" alt="Tela principal do AutoAceite" width="400"/>
+</p>
+
 ## O que faz
 
 - Monitora a tela do app de corridas via **serviço de acessibilidade**
