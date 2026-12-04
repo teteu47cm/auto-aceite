@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wrapper com margem: o WindowManager não aplica margin, só o padding
+     deste container externo separa o card das bordas da tela. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlayWrapper"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="14dp"
+    android:paddingTop="8dp">
+
+<LinearLayout
+    android:id="@+id/overlayRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/overlay_card_bg"
+    android:padding="16dp"
+    android:elevation="14dp">
+
+    <!-- Alça de arraste: sinaliza visualmente que o card é arrastável -->
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/overlay_handle"/>
+
+    <!-- Cabeçalho: badge de decisão | tipo | nota | fechar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/ovBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/overlay_badge_bg"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp"
+            android:text="ACEITO"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.04"/>
+
+        <TextView
+            android:id="@+id/ovTipo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:text="UberX"
+            android:textColor="#7D8590"
+            android:textSize="12sp"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+
+        <TextView
+            android:id="@+id/ovNota"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="★ 5,0"
+            android:textColor="#D29922"
+            android:textSize="13sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/ovFechar"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginStart="6dp"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="#7D8590"
+            android:textSize="16sp"/>
+    </LinearLayout>
+
+    <!-- Valor total -->
+    <TextView
+        android:id="@+id/ovValor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="R$ 0,00"
+        android:textColor="#E6EDF3"
+        android:textSize="34sp"
+        android:textStyle="bold"/>
+
+    <!-- Métricas secundárias: R$/h | R$/km | Líquido -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/overlay_pill_verde"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="8dp">
+            <TextView
+                android:id="@+id/ovRph"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="R$ 0/h"
+                android:textColor="#3FB950"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="por hora"
+                android:textColor="#7D8590"
+                android:textSize="10sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:orientation="vertical"
+            android:background="@drawable/overlay_pill_neutro"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="8dp">
+            <TextView
+                android:id="@+id/ovRpkm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="R$ 0/km"
+                android:textColor="#E6EDF3"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="por km"
+                android:textColor="#7D8590"
+                android:textSize="10sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:orientation="vertical"
+            android:background="@drawable/overlay_pill_neutro"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="8dp">
+            <TextView
+                android:id="@+id/ovLiquido"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="R$ 0,00"
+                android:textColor="#58A6FF"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="líquido"
+                android:textColor="#7D8590"
+                android:textSize="10sp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="12dp"
+        android:background="#30363D"/>
+
+    <!-- Pickup -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="top">
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/overlay_dot_azul"/>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/ovPickup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0 min · 0,0 km até o passageiro"
+                android:textColor="#E6EDF3"
+                android:textSize="13sp"
+                android:textStyle="bold"/>
+            <TextView
+                android:id="@+id/ovEnderecoOrigem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="—"
+                android:textColor="#7D8590"
+                android:textSize="11sp"
+                android:maxLines="2"
+                android:ellipsize="end"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Linha conectora -->
+    <View
+        android:layout_width="1dp"
+        android:layout_height="14dp"
+        android:layout_marginStart="3dp"
+        android:background="#30363D"/>
+
+    <!-- Destino -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="top">
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/overlay_dot_laranja"/>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/ovCorrida"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0 min · 0,0 km de corrida"
+                android:textColor="#E6EDF3"
+                android:textSize="13sp"
+                android:textStyle="bold"/>
+            <TextView
+                android:id="@+id/ovEnderecoDestino"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="—"
+                android:textColor="#7D8590"
+                android:textSize="11sp"
+                android:maxLines="2"
+                android:ellipsize="end"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Motivo (quando rejeitado/manual) -->
+    <TextView
+        android:id="@+id/ovMotivo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/overlay_pill_motivo"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="8dp"
+        android:text=""
+        android:textColor="#F85149"
+        android:textSize="11sp"
+        android:visibility="gone"/>
+
+    <!-- Dica de gesto -->
+    <TextView
+        android:id="@+id/ovDica"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text="▲ arraste para cima para recusar"
+        android:textColor="#7D8590"
+        android:textSize="10sp"/>
+
+</LinearLayout>
+</FrameLayout>

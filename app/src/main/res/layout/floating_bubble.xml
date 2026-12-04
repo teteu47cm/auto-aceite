@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bubbleRoot"
+    android:layout_width="64dp"
+    android:layout_height="64dp">
+
+    <!-- Sombra / halo verde quando monitorando -->
+    <View
+        android:id="@+id/bubbleHalo"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bubble_halo"/>
+
+    <!-- Círculo principal -->
+    <FrameLayout
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bubble_bg"
+        android:elevation="6dp">
+
+        <!-- Letra "A" -->
+        <TextView
+            android:id="@+id/bubbleLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="A"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"/>
+
+    </FrameLayout>
+
+    <!-- Badge com contagem -->
+    <TextView
+        android:id="@+id/bubbleBadge"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="2dp"
+        android:background="@drawable/bubble_badge_bg"
+        android:gravity="center"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:text="0"
+        android:visibility="gone"/>
+
+</FrameLayout>

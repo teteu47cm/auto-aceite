@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="6dp"
+    app:cardBackgroundColor="@color/surface_card"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:gravity="center_vertical">
+
+        <!-- Coluna esquerda: horário + decisão -->
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="vertical" android:minWidth="70dp">
+            <TextView android:id="@+id/tvHorario"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="00:00:00" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+            <TextView android:id="@+id/tvDecisao"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="ACEITO" android:textSize="12sp" android:textStyle="bold"
+                android:textColor="@color/green_active"/>
+        </LinearLayout>
+
+        <View android:layout_width="1dp" android:layout_height="match_parent"
+            android:background="@color/divider" android:layout_marginHorizontal="10dp"/>
+
+        <!-- Coluna central: métricas -->
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView android:id="@+id/tvValor"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="R$ 0,00"
+                    android:textSize="15sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                <TextView android:id="@+id/tvRph"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="R$ 0/h" android:textSize="12sp" android:textColor="@color/accent"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginTop="2dp">
+                <TextView android:id="@+id/tvDistPickup"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="0.0 km pickup"
+                    android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvDistCorrida"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="0.0 km corrida"
+                    android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvNota"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="5.0 ★" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+            </LinearLayout>
+
+            <TextView android:id="@+id/tvMotivo"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="" android:textSize="10sp" android:textColor="@color/red_reject"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

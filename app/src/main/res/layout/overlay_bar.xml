@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barra compacta estilo GIGU: usada quando o Uber Driver está em primeiro
+     plano, para não cobrir o card nativo — só complementa com as métricas. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/barWrapper"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="6dp">
+
+    <LinearLayout
+        android:id="@+id/barRoot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical"
+        android:background="@drawable/overlay_bar_bg"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
+        android:elevation="10dp"
+        android:minWidth="280dp">
+
+        <!-- Linha 1: labels -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:gravity="center" android:text="R$/Km"
+                android:textColor="#8B949E" android:textSize="9sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:gravity="center" android:text="R$/Hora"
+                android:textColor="#8B949E" android:textSize="9sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:gravity="center" android:text="Nota"
+                android:textColor="#8B949E" android:textSize="9sp"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:gravity="center" android:text="Lucro"
+                android:textColor="#8B949E" android:textSize="9sp"/>
+        </LinearLayout>
+
+        <!-- Linha 2: valores -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="1dp">
+
+            <TextView android:id="@+id/barRpkm"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:gravity="center" android:text="0,00"
+                android:textColor="#39D353" android:textSize="15sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/barRph"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:gravity="center" android:text="0,00"
+                android:textColor="#39D353" android:textSize="15sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/barNota"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:gravity="center" android:text="0,0"
+                android:textColor="#39D353" android:textSize="15sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/barLucro"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:gravity="center" android:text="0,00"
+                android:textColor="#39D353" android:textSize="15sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <!-- Divisor -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="3dp"
+            android:background="#2639D353"/>
+
+        <!-- Linha 3: duração · distância · tag -->
+        <TextView
+            android:id="@+id/barResumo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="0h00m · 0,0km · Corrida"
+            android:textColor="#C9D1D9"
+            android:textSize="11sp"/>
+
+    </LinearLayout>
+</FrameLayout>

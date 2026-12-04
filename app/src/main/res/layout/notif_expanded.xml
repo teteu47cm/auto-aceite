@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout de notificação expandida estilo GigU: usa RemoteViews, então só
+     widgets suportados (View, LinearLayout, TextView, ImageView...). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="4dp"
+    android:paddingTop="2dp"
+    android:paddingBottom="4dp">
+
+    <!-- Resumo: valor · duração · km · tag -->
+    <TextView
+        android:id="@+id/notifResumo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="R$ 0,00 · 0min · 0,0km · Corrida"
+        android:textColor="#E6EDF3"
+        android:textSize="14sp"
+        android:textStyle="bold"/>
+
+    <!-- Linha de labels -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="R$/Km"
+            android:textColor="#8B949E" android:textSize="10sp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="R$/Hora"
+            android:textColor="#8B949E" android:textSize="10sp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Nota"
+            android:textColor="#8B949E" android:textSize="10sp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Lucro"
+            android:textColor="#8B949E" android:textSize="10sp"/>
+    </LinearLayout>
+
+    <!-- Linha de valores, cada um com barra verde à esquerda -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="2dp">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+            <View android:layout_width="2dp" android:layout_height="14dp"
+                android:background="@drawable/notif_bar_verde" android:layout_marginEnd="4dp"/>
+            <TextView android:id="@+id/notifRpkm"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0,00" android:textColor="#39D353" android:textSize="14sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+            <View android:layout_width="2dp" android:layout_height="14dp"
+                android:background="@drawable/notif_bar_verde" android:layout_marginEnd="4dp"/>
+            <TextView android:id="@+id/notifRph"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0,00" android:textColor="#39D353" android:textSize="14sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+            <View android:layout_width="2dp" android:layout_height="14dp"
+                android:background="@drawable/notif_bar_verde" android:layout_marginEnd="4dp"/>
+            <TextView android:id="@+id/notifNota"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0,0" android:textColor="#39D353" android:textSize="14sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+            <View android:layout_width="2dp" android:layout_height="14dp"
+                android:background="@drawable/notif_bar_verde" android:layout_marginEnd="4dp"/>
+            <TextView android:id="@+id/notifLucro"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0,00" android:textColor="#39D353" android:textSize="14sp" android:textStyle="bold"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Origem -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="10dp">
+        <View android:layout_width="8dp" android:layout_height="8dp"
+            android:background="@drawable/notif_marcador_origem" android:layout_marginEnd="8dp"/>
+        <TextView android:id="@+id/notifOrigem"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="—"
+            android:textColor="#C9D1D9" android:textSize="12sp"
+            android:maxLines="2"/>
+    </LinearLayout>
+
+    <!-- Destino -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="6dp">
+        <View android:layout_width="8dp" android:layout_height="8dp"
+            android:background="@drawable/notif_marcador_destino" android:layout_marginEnd="8dp"/>
+        <TextView android:id="@+id/notifDestino"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="—"
+            android:textColor="#C9D1D9" android:textSize="12sp"
+            android:maxLines="2"/>
+    </LinearLayout>
+
+    <!-- Motivo (quando rejeitado) -->
+    <TextView
+        android:id="@+id/notifMotivo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text=""
+        android:textColor="#F85149"
+        android:textSize="11sp"
+        android:visibility="gone"/>
+
+    <!-- Botões Mapa Embarque / Mapa Destino -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="10dp">
+
+        <TextView
+            android:id="@+id/notifBtnMapaEmb"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Mapa Emb."
+            android:textColor="#58A6FF"
+            android:textSize="12sp"
+            android:textStyle="bold"/>
+
+        <View android:layout_width="1dp" android:layout_height="18dp" android:background="#30363D"/>
+
+        <TextView
+            android:id="@+id/notifBtnMapaDest"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Mapa Dest."
+            android:textColor="#58A6FF"
+            android:textSize="12sp"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+</LinearLayout>
